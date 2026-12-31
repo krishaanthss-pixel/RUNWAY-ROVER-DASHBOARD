@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090e17">
+    <title>RUNWAY ROVER | Control Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>RUNWAY</h2>
+                <span>ROVER SYSTEMS</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-section="overview">
+                <span>▦</span> Overview
+            </button>
+            <button class="nav-item" data-section="camera">
+                <span>◉</span> Live Camera
+            </button>
+            <button class="nav-item" data-section="control">
+                <span>✥</span> Rover Control
+            </button>
+            <button class="nav-item" data-section="sensors">
+                <span>⌁</span> Sensors
+            </button>
+            <button class="nav-item" data-section="system">
+                <span>⚙</span> System Logs
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-mini">
+                <span class="online-dot"></span>
+                <div>
+                    <strong>System Interface</strong>
+                    <small>Dashboard active</small>
+                </div>
+            </div>
+            <div class="version">RUNWAY ROVER · V1.0</div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">ROBOTICS / CONTROL CENTER</div>
+                <h1>Mission Overview</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="network-status">
+                    <span class="online-dot"></span>
+                    NETWORK CONNECTED
+                </div>
+                <div class="user-avatar">RR</div>
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW SECTION -->
+        <section class="dashboard-section active-section" id="overview">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">REMOTE ROBOTIC OPERATIONS</span>
+                    <h2>RUNWAY ROVER <span>CONTROL</span></h2>
+                    <p>Monitor your rover, access its camera and manage system operations.</p>
+                </div>
+                <div class="rover-symbol">◈</div>
+            </div>
+
+
+            <!-- STATUS CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-heading">
+                        <span>CAMERA MODULE</span>
+                        <span class="stat-icon">◉</span>
+                    </div>
+                    <h3 id="cameraStatus">Configured</h3>
+                    <p>ESP32-CAM</p>
+                    <div class="stat-footer">
+                        <span class="status-dot"></span>
+                        Stream endpoint configured
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">
+                        <span>CONTROLLER</span>
+                        <span class="stat-icon">⌘</span>
+                    </div>
+                    <h3 id="controllerStatus">Connected*</h3>
+                    <p>ESP32 DevKit V1</p>
+                    <div class="stat-footer">
+                        <span class="status-dot"></span>
+                        Previously verified connection
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">
+                        <span>MOTOR SYSTEM</span>
+                        <span class="stat-icon">⚙</span>
+                    </div>
+                    <h3 class="warning-text" id="motorStatus">Not integrated</h3>
+                    <p>L293D motor driver</p>
+                    <div class="stat-footer">
+                        Hardware integration pending
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">
+                        <span>OBSTACLE SENSOR</span>
+                        <span class="stat-icon">⌁</span>
+                    </div>
+                    <h3 class="warning-text" id="sensorStatus">Awaiting setup</h3>
+                    <p>Distance monitoring</p>
+                    <div class="stat-footer">
+                        Sensor configuration pending
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CAMERA AND CONTROL -->
+            <div class="main-grid">
+
+                <div class="panel camera-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">VISUAL MONITORING</span>
+                            <h3>Live Camera Feed</h3>
+                        </div>
+                        <span class="live-label">
+                            <span class="status-dot"></span> CAMERA
+                        </span>
+                    </div>
+
+                    <div class="camera-screen">
+                        <img
+                            id="cameraFeed"
+                            src="http://10.224.243.21:81/stream"
+                            alt="ESP32-CAM live video feed"
+                        >
+                        <div class="camera-overlay">
+                            <span>RUNWAY ROVER / CAM-01</span>
+                            <span>LIVE STREAM</span>
+                        </div>
+                    </div>
+
+                    <div class="camera-footer">
+                        <span>CAMERA IP</span>
+                        <strong>10.224.243.21</strong>
+                    </div>
+                </div>
+
+
+                <div class="panel control-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">MOVEMENT INTERFACE</span>
+                            <h3>Rover Navigation</h3>
+                        </div>
+                        <span class="control-tag">CONTROL</span>
+                    </div>
+
+                    <div class="direction-pad">
+                        <button class="direction-btn forward" data-command="forward">▲</button>
+
+                        <button class="direction-btn left" data-command="left">◀</button>
+
+                        <button class="direction-btn stop" data-command="stop">■</button>
+
+                        <button class="direction-btn right" data-command="right">▶</button>
+
+                        <button class="direction-btn backward" data-command="backward">▼</button>
+                    </div>
+
+                    <div class="movement-status">
+                        <span>COMMAND STATUS</span>
+                        <strong id="movementStatus">STANDBY</strong>
+                    </div>
+
+                    <button class="emergency-button" id="emergencyStop">
+                        ✕ &nbsp; EMERGENCY STOP
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM INFORMATION -->
+            <div class="bottom-grid">
+
+                <div class="panel telemetry-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">ENVIRONMENTAL MONITORING</span>
+                            <h3>Sensor Telemetry</h3>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-content">
+                        <div class="telemetry-item">
+                            <span>Distance</span>
+                            <strong id="distanceValue">-- <small>cm</small></strong>
+                        </div>
+
+                        <div class="telemetry-item">
+                            <span>Obstacle Status</span>
+                            <strong id="obstacleValue">Unavailable</strong>
+                        </div>
+
+                        <div class="telemetry-item">
+                            <span>Sensor Status</span>
+                            <strong class="warning-text">Not integrated</strong>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="panel connection-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">HARDWARE OVERVIEW</span>
+                            <h3>Device Information</h3>
+                        </div>
+                    </div>
+
+                    <div class="device-row">
+                        <div>
+                            <strong>ESP32-CAM</strong>
+                            <small>Camera module</small>
+                        </div>
+                        <span class="device-badge">Previously tested</span>
+                    </div>
+
+                    <div class="device-row">
+                        <div>
+                            <strong>ESP32 DevKit V1</strong>
+                            <small>Main controller</small>
+                        </div>
+                        <span class="device-badge">Previously tested</span>
+                    </div>
+
+                    <div class="device-row">
+                        <div>
+                            <strong>L293D Driver</strong>
+                            <small>Motor controller</small>
+                        </div>
+                        <span class="pending-badge">Pending</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAMERA SECTION -->
+        <section class="dashboard-section" id="camera">
+            <div class="section-heading">
+                <span class="eyebrow">VISUAL MONITORING</span>
+                <h2>Camera Surveillance</h2>
+                <p>ESP32-CAM remote video monitoring interface.</p>
+            </div>
+
+            <div class="panel camera-panel expanded-camera">
+                <div class="panel-header">
+                    <h3>CAM-01 / Live Stream</h3>
+                    <span class="live-label">STREAM CONFIGURED</span>
+                </div>
+                <div class="camera-screen">
+                    <img src="http://10.224.243.21:81/stream"
+                         alt="ESP32-CAM live stream">
+                </div>
+                <div class="camera-footer">
+                    <span>STREAM ADDRESS</span>
+                    <strong>10.224.243.21:81/stream</strong>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTROL SECTION -->
+        <section class="dashboard-section" id="control">
+            <div class="section-heading">
+                <span class="eyebrow">ROBOTIC MOVEMENT</span>
+                <h2>Rover Control</h2>
+                <p>Directional command interface. Motor hardware integration pending.</p>
+            </div>
+
+            <div class="panel standalone-control">
+                <div class="direction-pad">
+                    <button class="direction-btn forward" data-command="forward">▲</button>
+                    <button class="direction-btn left" data-command="left">◀</button>
+                    <button class="direction-btn stop" data-command="stop">■</button>
+                    <button class="direction-btn right" data-command="right">▶</button>
+                    <button class="direction-btn backward" data-command="backward">▼</button>
+                </div>
+                <p id="controlMessage">Motor commands are not yet connected to firmware.</p>
+                <button class="emergency-button" id="emergencyStopSecondary">
+                    ✕ &nbsp; EMERGENCY STOP
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SENSOR SECTION -->
+        <section class="dashboard-section" id="sensors">
+            <div class="section-heading">
+                <span class="eyebrow">ENVIRONMENTAL DATA</span>
+                <h2>Sensor Monitoring</h2>
+                <p>Sensor interface awaiting hardware integration.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-heading">DISTANCE</div>
+                    <h3 id="sensorDistance">-- cm</h3>
+                    <p>Ultrasonic measurement</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-heading">OBSTACLE DETECTION</div>
+                    <h3 class="warning-text">Unavailable</h3>
+                    <p>Sensor not yet integrated</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SYSTEM SECTION -->
+        <section class="dashboard-section" id="system">
+            <div class="section-heading">
+                <span class="eyebrow">SYSTEM INFORMATION</span>
+                <h2>Activity & System Logs</h2>
+                <p>Dashboard activity and interface events.</p>
+            </div>
+
+            <div class="panel logs-panel">
+                <div class="panel-header">
+                    <h3>Activity History</h3>
+                    <span class="control-tag">LOCAL LOG</span>
+                </div>
+                <div id="activityLog" class="activity-log">
+                    <div class="log-entry">
+                        <span>01</span>
+                        Dashboard interface initialized.
+                    </div>
+                    <div class="log-entry">
+                        <span>02</span>
+                        Camera stream endpoint configured.
+                    </div>
+                    <div class="log-entry">
+                        <span>03</span>
+                        Motor hardware integration pending.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            RUNWAY ROVER · ROBOTICS CONTROL INTERFACE
+            <span>DESIGNED FOR REMOTE OPERATIONS</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
